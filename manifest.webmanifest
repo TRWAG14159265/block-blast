@@ -1,0 +1,19 @@
+{
+  "name": "炫彩方塊爆破 — Block Blast!",
+  "short_name": "Block Blast!",
+  "description": "專為 iPhone 單指拖曳打造的 8x8 霓虹方塊消除拼圖遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e122c",
+  "theme_color": "#0e122c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

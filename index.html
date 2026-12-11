@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Block Blast!" />
+  <meta name="theme-color" content="#0e122c" />
+  <title>炫彩方塊爆破 — Block Blast!</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧩</span>
+        <div>
+          <h1>Block Blast!</h1>
+          <span class="sub">8×8 PUZZLE BLAST</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="開新局" title="開新局">↻</button>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="label">SCORE</span>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">COMBO</span>
+        <strong id="comboVal" class="cyan">×0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">BEST</span>
+        <strong id="bestVal" class="gold">0</strong>
+      </div>
+    </section>
+
+    <!-- Combined 8x8 Board + 3-Piece Drag Tray Canvas for Seamless Touch Dragging -->
+    <main class="stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="380" height="530"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Game Over Overlay -->
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div class="overlay-emoji" aria-hidden="true">💥🧩✨</div>
+            <h2>沒有空間啦！</h2>
+            <p>下方剩下的方塊已無法放進 8×8 棋盤，再挑戰更高連擊吧！</p>
+            <div class="result-box">
+              <div><span>最終分數</span><strong id="resScore">0</strong></div>
+              <div><span>最高連擊</span><strong id="resCombo">×0</strong></div>
+              <div><span>歷史最高</span><strong id="resBest">0</strong></div>
+            </div>
+            <button id="btnNewGame" class="primary-btn" type="button">再玩一局</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="tip-text">拖曳下方方塊填滿整排或整列即爆破・進度自動存檔</div>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
